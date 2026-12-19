@@ -1,0 +1,14 @@
+expression fnCategorizeOrderSize =
+		(qty as number) as text =>
+		let
+		    Category = if qty >= 25 then "Bulk Order (25+)"
+		               else if qty >= 10 then "Medium Order (10-24)"
+		               else "Small Order (<10)"
+		in
+		    Category
+	lineageTag: 67fc6acf-f0c4-4397-ba25-bb92d86ae87e
+
+	annotation PBI_NavigationStepName = Навигация
+
+	annotation PBI_ResultType = Function
+

@@ -1,0 +1,175 @@
+table fact_sales
+	lineageTag: 49e5f6ca-30d7-46a1-9362-f8f2ea0cb064
+
+	column sales_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: a75f16ba-36af-4177-b7da-1fa4976f04c3
+		summarizeBy: sum
+		sourceColumn: sales_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e00c8e8-a319-4031-9dcd-faf50f5e2cb1
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e9ed626-8868-4892-bfe7-8aaea4ba05dc
+		summarizeBy: sum
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 6dd2b109-cc60-428c-a4aa-84f99eba0ab1
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 30f542fe-5179-42d7-b913-1a9e28f97b30
+		summarizeBy: none
+		sourceColumn: product_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: bab36edd-bf96-43a5-8cdf-6b10242ebadc
+		summarizeBy: none
+		sourceColumn: employee_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipper_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: e3ea45fc-0590-4b6b-b040-d59a74ec4e46
+		summarizeBy: none
+		sourceColumn: shipper_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: bfdb956a-64db-4571-b68e-e2114c0f0cb0
+		summarizeBy: none
+		sourceColumn: order_date_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_date_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 54f3411e-c14b-4f74-91fb-fdd2c546359d
+		summarizeBy: sum
+		sourceColumn: shipped_date_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 604566a8-d7d5-43b1-a54b-07fb2c676e78
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 990aca1a-189d-480e-98a5-dc1a759e337c
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount
+		dataType: double
+		lineageTag: f16727ca-25c3-4d1b-b3c2-9d92267bd940
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_amount
+		dataType: double
+		lineageTag: c643cbea-8e25-4a1d-88b4-79e9a3b6bb02
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_amount
+		dataType: double
+		lineageTag: 0d0554c6-e96b-4d23-80be-5cea1f97c632
+		summarizeBy: sum
+		sourceColumn: net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight
+		dataType: double
+		lineageTag: 819ecdbb-1137-41e0-a86c-ab2ad69f28b9
+		summarizeBy: sum
+		sourceColumn: freight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ship_country
+		dataType: string
+		lineageTag: a2e383fb-5459-4718-90f6-65b7cdeaba0b
+		summarizeBy: none
+		sourceColumn: ship_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_size_tier
+		dataType: string
+		lineageTag: 54ae8541-3d8b-4ea3-8718-c6adb64c1cfb
+		summarizeBy: none
+		sourceColumn: order_size_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Источник = MySQL.Database("localhost", "dw", [ReturnSingleDatabase=true]),
+				    #"Повышенные заголовки" = Источник{[Schema="dw",Item="fact_sales"]}[Data],
+				    #"Измененный тип" = Table.TransformColumnTypes(#"Повышенные заголовки",{{"sales_sk", Int64.Type}, {"order_id", Int64.Type}, {"product_id", Int64.Type}, {"customer_sk", Int64.Type}, {"product_sk", Int64.Type}, {"employee_sk", Int64.Type}, {"shipper_sk", Int64.Type}, {"order_date_sk", Int64.Type}, {"shipped_date_sk", Int64.Type}, {"unit_price", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"gross_amount", type number}, {"net_amount", type number}, {"freight", type number}, {"ship_country", type text}}),
+				    #"Вызвана настраиваемая функция" = Table.AddColumn(#"Измененный тип", "order_size_tier", each fnCategorizeOrderSize([quantity])),
+				    #"Измененный тип1" = Table.TransformColumnTypes(#"Вызвана настраиваемая функция",{{"order_size_tier", type text}})
+				in
+				    #"Измененный тип1"
+
+	annotation PBI_NavigationStepName = Навигация
+
+	annotation PBI_ResultType = Table
+

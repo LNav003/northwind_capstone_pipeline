@@ -1,0 +1,26 @@
+model Model
+	culture: ru-RU
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_customer","dim_date","dim_employee","dim_product","dim_shipper","fact_sales","fnCategorizeOrderSize","KeyMeasures"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
+
+ref table dim_customer
+ref table dim_date
+ref table dim_employee
+ref table dim_product
+ref table dim_shipper
+ref table fact_sales
+ref table KeyMeasures
+ref table 'Metric Parameter'
+
+ref cultureInfo ru-RU
+

@@ -1,0 +1,219 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "1522010102e5b129030c",
+  "position": {
+    "x": 613.72013651877126,
+    "y": 668.08873720136512,
+    "z": 2,
+    "height": 300.40955631399316,
+    "width": 779.59044368600678,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "category_name"
+                }
+              },
+              "queryRef": "dim_product.category_name",
+              "nativeQueryRef": "category_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "m_TotalOrders"
+                }
+              },
+              "queryRef": "KeyMeasures.m_TotalOrders",
+              "nativeQueryRef": "m_TotalOrders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "m_TotalUnitsSold"
+                }
+              },
+              "queryRef": "KeyMeasures.m_TotalUnitsSold",
+              "nativeQueryRef": "m_TotalUnitsSold"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "m_TotalNetRevenue"
+                }
+              },
+              "queryRef": "KeyMeasures.m_TotalNetRevenue",
+              "nativeQueryRef": "m_TotalNetRevenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "m_TotalDiscountGiven"
+                }
+              },
+              "queryRef": "KeyMeasures.m_TotalDiscountGiven",
+              "nativeQueryRef": "m_TotalDiscountGiven"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "m_NetMarginAfterFreight"
+                }
+              },
+              "queryRef": "KeyMeasures.m_NetMarginAfterFreight",
+              "nativeQueryRef": "m_NetMarginAfterFreight"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "141.92571426112858D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "KeyMeasures.m_TotalDiscountGiven"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a7bbcfda35e141d5b9c1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_product"
+              }
+            },
+            "Property": "category_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f2f4624b07cd01122a3d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KeyMeasures"
+              }
+            },
+            "Property": "m_TotalOrders"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "695c38ab0a0a68dc469a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KeyMeasures"
+              }
+            },
+            "Property": "m_TotalUnitsSold"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5603ce91e9ddd222b9d2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KeyMeasures"
+              }
+            },
+            "Property": "m_TotalNetRevenue"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "07d26dd56d050eb883b0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KeyMeasures"
+              }
+            },
+            "Property": "m_TotalDiscountGiven"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6a2249e0dc2703e00519",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KeyMeasures"
+              }
+            },
+            "Property": "m_NetMarginAfterFreight"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

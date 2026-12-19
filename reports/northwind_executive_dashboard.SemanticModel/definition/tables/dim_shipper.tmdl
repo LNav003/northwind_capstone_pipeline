@@ -1,0 +1,51 @@
+table dim_shipper
+	lineageTag: 5e561b11-e103-4c9a-9c5e-d40a9b5bd77e
+
+	column shipper_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 21a3acb5-2de5-4322-a18f-09919f8ecb2d
+		summarizeBy: none
+		sourceColumn: shipper_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipper_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cd4ed6b7-d2e2-4b8b-af7f-e124d8d40022
+		summarizeBy: none
+		sourceColumn: shipper_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: 82c6a06c-878f-43cc-bb9a-6d1a91c7ea61
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 7c0be78b-5d1b-4837-b0ab-8a8218550434
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_shipper = m
+		mode: import
+		source =
+				let
+				    Источник = MySQL.Database("localhost", "dw", [ReturnSingleDatabase=true]),
+				    #"Повышенные заголовки" = Источник{[Schema="dw",Item="dim_shipper"]}[Data],
+				    #"Измененный тип" = Table.TransformColumnTypes(#"Повышенные заголовки",{{"shipper_sk", Int64.Type}, {"shipper_id", Int64.Type}, {"company_name", type text}, {"phone", type text}})
+				in
+				    #"Измененный тип"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Навигация
+

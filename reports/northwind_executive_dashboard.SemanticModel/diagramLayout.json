@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 540,
+        "y": 464
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 905,
+            "y": 814
+          },
+          "nodeIndex": "dim_customer",
+          "nodeLineageTag": "edd05eb1-6e54-4b8b-964e-b6f0299245c6",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1395,
+            "y": 699
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "80945f03-1b45-432e-a50a-d43b535c4dd4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1000,
+            "y": 0
+          },
+          "nodeIndex": "dim_employee",
+          "nodeLineageTag": "4932196b-d22a-456c-b516-031501d52223",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 553,
+            "y": 296
+          },
+          "nodeIndex": "dim_product",
+          "nodeLineageTag": "7ac2a218-798f-4110-9185-6a81c3aa45ea",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1410,
+            "y": 209
+          },
+          "nodeIndex": "dim_shipper",
+          "nodeLineageTag": "5e561b11-e103-4c9a-9c5e-d40a9b5bd77e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 989,
+            "y": 351
+          },
+          "nodeIndex": "fact_sales",
+          "nodeLineageTag": "49e5f6ca-30d7-46a1-9362-f8f2ea0cb064",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 581,
+            "y": 733
+          },
+          "nodeIndex": "KeyMeasures",
+          "nodeLineageTag": "14e899ba-a03f-4167-af66-cce5bf16c78b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1458,
+            "y": 517
+          },
+          "nodeIndex": "Metric Parameter",
+          "nodeLineageTag": "79e05c19-6d71-4434-8d01-17238591f0b8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Все таблицы",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Все таблицы",
+  "defaultDiagram": "Все таблицы"
+}

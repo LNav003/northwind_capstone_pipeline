@@ -1,0 +1,95 @@
+table dim_product
+	lineageTag: 7ac2a218-798f-4110-9185-6a81c3aa45ea
+
+	column product_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 89391442-82c6-4662-b697-a02d3da9290c
+		summarizeBy: none
+		sourceColumn: product_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 052ad63f-4567-4201-8155-160e561f4220
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 2707b10d-7616-48ed-89a6-32a9fafc7b67
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 338c9698-a04a-45f7-82e4-20baefd778fb
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: bc033310-dcb7-485f-bde6-9c8a43984093
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_per_unit
+		dataType: string
+		lineageTag: 87c94e07-d184-41dd-8b23-38aaa5928162
+		summarizeBy: none
+		sourceColumn: quantity_per_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 8beee4c3-da3c-4a18-a9c9-c85cef091c90
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column units_in_stock
+		dataType: int64
+		formatString: 0
+		lineageTag: 384e318b-51f7-40e4-b31a-f192f2e3a8d3
+		summarizeBy: none
+		sourceColumn: units_in_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column discontinued
+		dataType: int64
+		formatString: 0
+		lineageTag: 6afebe99-70b1-4506-9d63-3f70455e2ee6
+		summarizeBy: none
+		sourceColumn: discontinued
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Источник = MySQL.Database("localhost", "dw", [ReturnSingleDatabase=true]),
+				    #"Повышенные заголовки" = Источник{[Schema="dw",Item="dim_product"]}[Data],
+				    #"Измененный тип" = Table.TransformColumnTypes(#"Повышенные заголовки",{{"product_sk", Int64.Type}, {"product_id", Int64.Type}, {"product_name", type text}, {"category_name", type text}, {"supplier_name", type text}, {"quantity_per_unit", type text}, {"unit_price", type number}, {"units_in_stock", Int64.Type}, {"discontinued", Int64.Type}})
+				in
+				    #"Измененный тип"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Навигация
+

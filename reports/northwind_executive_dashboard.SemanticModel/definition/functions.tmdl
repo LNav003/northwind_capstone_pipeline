@@ -1,0 +1,6 @@
+function fnDiscountAmount = (GrossVal : NUMERIC, NetVal : NUMERIC) => GrossVal - NetVal
+	lineageTag: a5b7b6a1-2617-4661-b413-8fdcdb9de83c
+
+function fnProfitMarginPct = (NetVal : NUMERIC, FreightVal : NUMERIC) => DIVIDE ( NetVal - FreightVal, NetVal, 0 )
+	lineageTag: 64bf8a7b-e03f-4bc5-93c8-24281b6e8ac2
+

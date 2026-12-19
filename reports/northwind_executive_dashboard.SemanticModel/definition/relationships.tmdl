@@ -1,0 +1,20 @@
+relationship AutoDetected_dd933bf7-34f0-4eb9-a6ee-2fe27d031125
+	fromColumn: fact_sales.customer_sk
+	toColumn: dim_customer.customer_sk
+
+relationship AutoDetected_8ffc3f80-2613-4c65-a319-b5e85cabf306
+	fromColumn: fact_sales.employee_sk
+	toColumn: dim_employee.employee_sk
+
+relationship AutoDetected_4d67f447-25b8-48cb-a904-75d7d1a34d0e
+	fromColumn: fact_sales.product_sk
+	toColumn: dim_product.product_sk
+
+relationship AutoDetected_589613f2-69cd-4a0a-9af0-64cc4dea40f0
+	fromColumn: fact_sales.shipper_sk
+	toColumn: dim_shipper.shipper_sk
+
+relationship 840617bb-55a7-d7c7-82ab-e4c08e97b2de
+	fromColumn: fact_sales.order_date_sk
+	toColumn: dim_date.date_sk
+

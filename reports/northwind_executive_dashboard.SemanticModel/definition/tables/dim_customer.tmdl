@@ -1,0 +1,90 @@
+table dim_customer
+	lineageTag: edd05eb1-6e54-4b8b-964e-b6f0299245c6
+
+	column customer_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 8560b87a-b784-4718-8b65-4b738c3c6ff8
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 3b889bec-5834-42a1-a2e7-59e7e42b02a1
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: 1b08886c-74e2-4836-b21f-d7c41e8dcc16
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_name
+		dataType: string
+		lineageTag: 9472a268-1ee2-48a2-b4a0-ce88fc6fa376
+		summarizeBy: none
+		sourceColumn: contact_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_title
+		dataType: string
+		lineageTag: b829ee52-3b79-406a-8f19-1e7499c7f553
+		summarizeBy: none
+		sourceColumn: contact_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 6fbbcc6f-5cf2-4e4f-bf5a-b346f986f854
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 0daf4d6c-3dad-444c-a238-9722be8a7933
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: c224c6d1-a1e7-49e5-b036-1b373b557218
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: e47ad731-d31d-4f39-80ce-bed8fb490bc4
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Источник = MySQL.Database("localhost", "dw", [ReturnSingleDatabase=true]),
+				    #"Повышенные заголовки" = Источник{[Schema="dw",Item="dim_customer"]}[Data],
+				    #"Измененный тип" = Table.TransformColumnTypes(#"Повышенные заголовки",{{"customer_sk", Int64.Type}, {"customer_id", type text}, {"company_name", type text}, {"contact_name", type text}, {"contact_title", type text}, {"city", type text}, {"region", type text}, {"postal_code", type text}, {"country", type text}})
+				in
+				    #"Измененный тип"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Навигация
+

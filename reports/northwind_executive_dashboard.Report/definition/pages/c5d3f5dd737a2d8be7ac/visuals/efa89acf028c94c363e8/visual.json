@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "efa89acf028c94c363e8",
+  "position": {
+    "x": 727.06484641638224,
+    "y": 572.25255972696243,
+    "z": 14,
+    "height": 275.52901023890786,
+    "width": 411.91126279863477,
+    "tabOrder": 14
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sales"
+                    }
+                  },
+                  "Property": "order_size_tier"
+                }
+              },
+              "queryRef": "fact_sales.order_size_tier",
+              "nativeQueryRef": "order_size_tier",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "m_TotalNetRevenue"
+                }
+              },
+              "queryRef": "KeyMeasures.m_TotalNetRevenue",
+              "nativeQueryRef": "m_TotalNetRevenue"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "KeyMeasures"
+                  }
+                },
+                "Property": "m_TotalNetRevenue"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0cab8f7fa306b5477d6d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "order_size_tier"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "47853399d2c0e3142028",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KeyMeasures"
+              }
+            },
+            "Property": "m_TotalNetRevenue"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

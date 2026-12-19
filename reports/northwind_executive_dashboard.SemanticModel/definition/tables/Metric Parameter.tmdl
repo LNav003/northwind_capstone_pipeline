@@ -1,0 +1,50 @@
+table 'Metric Parameter'
+	lineageTag: 79e05c19-6d71-4434-8d01-17238591f0b8
+
+	column 'Metric Parameter'
+		lineageTag: b5d80924-e20f-4d50-ada8-f921e12b8706
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Заказ Metric Parameter'
+
+		relatedColumnDetails
+			groupByColumn: 'Поля: Metric Parameter'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Поля: Metric Parameter'
+		isHidden
+		lineageTag: f682b71d-04f6-4b90-bf66-9be9604386a9
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Заказ Metric Parameter'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Заказ Metric Parameter'
+		isHidden
+		formatString: 0
+		lineageTag: 530bf391-087e-44d9-ad86-a21e0e37166a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Metric Parameter' = calculated
+		mode: import
+		source =
+				{
+				    ("m_TotalUnitsSold", NAMEOF('KeyMeasures'[m_TotalUnitsSold]), 0),
+				    ("m_TotalOrders", NAMEOF('KeyMeasures'[m_TotalOrders]), 1),
+				    ("m_TotalNetRevenue", NAMEOF('KeyMeasures'[m_TotalNetRevenue]), 2),
+				    ("m_AvgOrderValue", NAMEOF('KeyMeasures'[m_AvgOrderValue]), 3)
+				}
+
+	annotation PBI_Id = 1e781ee0f8244ea3812a96891b3d25e3
+

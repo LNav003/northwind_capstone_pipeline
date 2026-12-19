@@ -1,0 +1,5 @@
+createOrReplace
+
+	function fnDiscountAmount = (GrossVal : NUMERIC, NetVal : NUMERIC) => GrossVal - NetVal
+
+	function fnProfitMarginPct = (NetVal : NUMERIC, FreightVal : NUMERIC) => DIVIDE ( NetVal - FreightVal, NetVal, 0 )

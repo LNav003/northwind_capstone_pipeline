@@ -1,0 +1,76 @@
+table KeyMeasures
+	lineageTag: 14e899ba-a03f-4167-af66-cce5bf16c78b
+
+	measure m_TotalNetRevenue = SUM(fact_sales[net_amount])
+		lineageTag: 171cab39-2dd0-4f6b-9c24-f8b076c2f52d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure m_TotalGrossRevenue = SUM(fact_sales[gross_amount])
+		lineageTag: 919532df-b7d8-43c6-a879-79e249a19bbe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure m_TotalDiscountGiven =
+			
+			SUMX ( fact_sales, fnDiscountAmount ( fact_sales[gross_amount], fact_sales[net_amount] ) )
+		lineageTag: fce58f83-ed6b-4558-b0b2-8437dc4079f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure m_TotalOrders = DISTINCTCOUNT(fact_sales[order_id])
+		formatString: 0
+		lineageTag: 6236c93d-bed2-4e4a-bd7d-fba6143ebeae
+
+	measure m_TotalUnitsSold = SUM(fact_sales[quantity])
+		formatString: 0
+		lineageTag: 362f2622-8f3c-418f-bc56-ad89cba95cdc
+
+	measure m_TotalFreight = SUMX(VALUES(fact_sales[order_id]), CALCULATE(MAX(fact_sales[freight])))
+		lineageTag: 4bb62acc-34a3-4a55-a447-804cc23488a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure m_AvgOrderValue = DIVIDE([m_TotalNetRevenue], [m_TotalOrders], 0)
+		lineageTag: 5071d9bb-912a-46e8-b0ff-3f07ff127aa1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure m_NetMarginAfterFreight = fnProfitMarginPct([m_TotalNetRevenue], [m_TotalFreight])
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: e2fe5f3b-c02a-4951-85c1-c35da28653fa
+
+	measure m_SelectedMetricTitle = ```
+			
+			VAR SelectedIdx = SELECTEDVALUE('Metric Parameter'[Заказ Metric Parameter], 0)
+			RETURN
+			"Performance Trend: " & 
+			SWITCH(
+			    SelectedIdx,
+			    0, "Total Net Revenue",
+			    1, "Total Orders",
+			    2, "Total Units Sold",
+			    3, "Average Order Value",
+			    "Total Net Revenue"
+			)
+			```
+		lineageTag: c8c0090e-1950-4f01-8780-d2088f20cd70
+
+	measure m_OutlierColor =
+			
+			VAR AvgRev = AVERAGEX ( ALLSELECTED ( dim_product[product_name] ), [m_TotalNetRevenue] )
+			RETURN IF ( [m_TotalNetRevenue] > 2 * AvgRev, "#E07A5F", "#1B365D" )
+		lineageTag: 971d10df-4e04-40e7-898f-3fcc40939a44
+
+	partition KeyMeasures = m
+		mode: import
+		source =
+				let
+				    Источник = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Столбец1 = _t]),
+				    #"Измененный тип" = Table.TransformColumnTypes(Источник,{{"Столбец1", type text}}),
+				    #"Удаленные столбцы" = Table.RemoveColumns(#"Измененный тип",{"Столбец1"})
+				in
+				    #"Удаленные столбцы"
+
+	annotation PBI_ResultType = Table
+

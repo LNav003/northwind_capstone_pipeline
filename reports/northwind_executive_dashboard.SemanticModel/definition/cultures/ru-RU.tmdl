@@ -1,0 +1,41 @@
+cultureInfo ru-RU
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "keymeasures.m_totalorders": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "KeyMeasures",
+			          "ConceptualProperty": "m_TotalOrders"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "keymeasures.m_avgordervalue": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "KeyMeasures",
+			          "ConceptualProperty": "m_AvgOrderValue"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "m_AvgOrderValue": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

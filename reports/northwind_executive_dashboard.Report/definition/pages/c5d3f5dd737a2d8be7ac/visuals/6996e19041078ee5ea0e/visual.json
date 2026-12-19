@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6996e19041078ee5ea0e",
+  "position": {
+    "x": 504.98293515358358,
+    "y": 0,
+    "z": 6,
+    "height": 121.63822525597269,
+    "width": 222.08191126279863,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KeyMeasures"
+                    }
+                  },
+                  "Property": "m_NetMarginAfterFreight"
+                }
+              },
+              "queryRef": "KeyMeasures.m_NetMarginAfterFreight",
+              "nativeQueryRef": "m_NetMarginAfterFreight"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "KeyMeasures"
+                  }
+                },
+                "Property": "m_NetMarginAfterFreight"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5fe2c0ce1100a4c4e36e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KeyMeasures"
+              }
+            },
+            "Property": "m_NetMarginAfterFreight"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
